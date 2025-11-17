@@ -1,0 +1,110 @@
+classDiagram
+    class Aluno {
+        -Long id
+        -String nome
+        -String cpf
+        -String email
+        -String telefone
+        -Date dataNascimento
+        -Date dataMatricula
+        -Plano plano
+        -List~Treino~ treinos
+        -List~Pagamento~ pagamentos
+        +getId()
+        +setId()
+        +getNome()
+        +setNome()
+    }
+    
+    class Plano {
+        -Long id
+        -String nome
+        -String descricao
+        -Double valorMensal
+        -Integer duracaoMeses
+        -Boolean ativo
+        -List~Aluno~ alunos
+        +getId()
+        +setId()
+        +getNome()
+        +setNome()
+    }
+    
+    class Personal {
+        -Long id
+        -String nome
+        -String cpf
+        -String cref
+        -String especialidade
+        -String telefone
+        -List~Treino~ treinos
+        +getId()
+        +setId()
+        +getNome()
+        +setNome()
+    }
+    
+    class Treino {
+        -Long id
+        -Aluno aluno
+        -Personal personal
+        -String nome
+        -String objetivo
+        -Date dataInicio
+        -Date dataFim
+        -String observacoes
+        -List~ExercicioTreino~ exercicios
+        +getId()
+        +setId()
+        +getAluno()
+        +setAluno()
+    }
+    
+    class Exercicio {
+        -Long id
+        -String nome
+        -String descricao
+        -String grupoMuscular
+        -String equipamento
+        -String nivelDificuldade
+        -List~ExercicioTreino~ treinos
+        +getId()
+        +setId()
+        +getNome()
+        +setNome()
+    }
+    
+    class ExercicioTreino {
+        -Long id
+        -Treino treino
+        -Exercicio exercicio
+        -Integer series
+        -Integer repeticoes
+        -Integer descansoSegundos
+        -String observacoes
+        +getId()
+        +setId()
+        +getTreino()
+        +setTreino()
+    }
+    
+    class Pagamento {
+        -Long id
+        -Aluno aluno
+        -Date dataPagamento
+        -Date dataVencimento
+        -Double valor
+        -String formaPagamento
+        -String status
+        +getId()
+        +setId()
+        +getAluno()
+        +setAluno()
+    }
+    
+    Aluno "*" --> "1" Plano
+    Aluno "1" --> "*" Treino
+    Aluno "1" --> "*" Pagamento
+    Personal "1" --> "*" Treino
+    Treino "1" --> "*" ExercicioTreino
+    Exercicio "1" --> "*" ExercicioTreino
